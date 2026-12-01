@@ -438,7 +438,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/check":
             return self._json(do_check())
         if path == "/":
-            self.path = "/India_Dashboard.html"
+            self.path = "/index.html"
         return super().do_GET()
 
     def do_POST(self):

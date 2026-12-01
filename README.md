@@ -1,10 +1,12 @@
 # India Financial & Macro Dashboard
 
-## Open it
-- **With refresh (recommended):** double-click `Start India Dashboard.bat`. It starts a small local helper and opens the dashboard at http://localhost:8765. Keep the black window open while you use it; close it to stop.
-- **View only:** double-click `India_Dashboard.html`. It shows the last saved data; Refresh and Check are disabled.
+Live site: https://5abarinath.github.io/india-fin-dashboard/
 
-Requires Python 3.8+ for refresh (standard library only, nothing to install). Get it from https://www.python.org/downloads/ and tick "Add python.exe to PATH".
+## Open it locally
+- **With refresh:** run `python server.py`. It starts a small local helper and opens the dashboard at http://localhost:8765. Stop it with Ctrl+C.
+- **View only:** open `index.html` directly. It shows the last saved data; Refresh and Check are disabled.
+
+Requires Python 3.8+ for refresh (standard library only, nothing to install).
 
 ## Buttons
 - **Check for new data:** asks FRED and BIS for each series' latest observation and compares it with the saved data. Also runs automatically when the page opens and every 6 hours while it stays open. A banner lists any series with newer data.
@@ -24,7 +26,7 @@ Windows Task Scheduler > Create Basic Task > Daily > Start a program:
 ## Files
 | File | What it is |
 |---|---|
-| `India_Dashboard.html` | The dashboard (d3 embedded, works offline) |
+| `index.html` | The dashboard (d3 embedded, works offline) |
 | `server.py` | Refresh helper: fetching, calculations, INR signal, audit log |
 | `data/dashboard_data.js` | Data the page reads (rebuilt on refresh) |
 | `data/raw_cache.json` | Raw downloaded series (fallback if a source fails) |
@@ -36,12 +38,10 @@ BIS (`stats.bis.org/api/v1/data`): WS_CBPOL D.IN and D.US, WS_LONG_CPI M.IN.771 
 
 The INR buy/sell signal is a rules-based heuristic, not financial advice.
 
-## GitHub Pages (hosted copy)
-Live site: https://5abarinath.github.io/india-fin-dashboard/
-
-The workflow `.github/workflows/refresh-and-deploy.yml` runs `python server.py --refresh` on GitHub's servers, commits any new data in `data/`, and redeploys the site.
+## GitHub Pages
+The workflow `.github/workflows/refresh-and-deploy.yml` runs `python server.py --refresh` on GitHub's servers, commits any new data in `data/`, and publishes `index.html` + `data/dashboard_data.js` to Pages.
 - **Refresh anytime:** repo > Actions > "Refresh data and deploy to Pages" > Run workflow (or click "Refresh data (GitHub)" on the live page, which opens that screen). The site updates about 2 minutes later.
 - **Automatic:** runs daily at 06:30 UTC.
-- **After a local refresh:** commit and push; a push redeploys without re-fetching.
+- **After a local refresh:** commit and push; a push republishes without re-fetching.
 
-`raw_cache.json` stays in the repo (it's the fallback if a source fails) but is not published to the site.
+Pages must be set to **Settings > Pages > Source: GitHub Actions**.

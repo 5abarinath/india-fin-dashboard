@@ -193,7 +193,7 @@ code{font-size:12px;background:var(--bg);padding:1px 5px;border-radius:4px}
   <details class="card">
     <summary>How refresh works, method notes and caveats</summary>
     <div class="fine" style="margin-top:10px">
-      <p><b>Refresh:</b> FRED blocks direct downloads from web pages, so the Refresh and Check buttons work only when this page is opened through the helper (double-click <code>Start India Dashboard.bat</code>, or run <code>python server.py</code>). Opened directly as a file, the page shows the last saved data. With the helper running, the page checks for new observations when it opens and every 6 hours.</p>
+      <p><b>Refresh:</b> FRED blocks direct downloads from web pages, so the Refresh and Check buttons work only when this page is opened through the helper (run <code>python server.py</code>). Opened directly as a file, the page shows the last saved data. With the helper running, the page checks for new observations when it opens and every 6 hours.</p>
       <p><b>Scheduled refresh:</b> <code>python server.py --refresh</code> refreshes without opening anything, so it can run from Windows Task Scheduler.</p>
       <p>RER uses India CPI index from BIS (WS_LONG_CPI, M.IN.628) and U.S. CPI-U (CPIAUCSL). The latest RER month is limited by the later of the two CPI releases. The current month's nominal average is month to date.</p>
       <p>Policy rates are step series built from BIS daily data; the latest decisions are carried forward to the most recent BIS observation date.</p>

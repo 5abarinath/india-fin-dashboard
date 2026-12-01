@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 data/helper_error.log
 _site/
+# local-only files
+*.bat
+/*.csv
