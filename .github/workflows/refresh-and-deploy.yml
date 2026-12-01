@@ -1,0 +1,62 @@
+name: Refresh data and deploy to Pages
+
+on:
+  workflow_dispatch:        # "Run workflow" button on the Actions tab = refresh now
+  schedule:
+    - cron: "30 6 * * *"    # daily at 06:30 UTC
+  push:
+    branches: [main]
+
+permissions:
+  contents: write           # commit refreshed data back to the repo
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  refresh-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh data (skipped on plain pushes)
+        if: github.event_name != 'push'
+        run: python server.py --refresh
+
+      - name: Commit refreshed data
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "Data refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+
+      - name: Build site
+        run: |
+          mkdir _site
+          cp India_Dashboard.html _site/index.html
+          cp India_Dashboard.html _site/
+          cp -r data _site/data
+          rm -f _site/data/raw_cache.json
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

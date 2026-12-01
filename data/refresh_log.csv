@@ -1,0 +1,12 @@
+run_utc,source,series,http_status,latest_observation_date,latest_value,rows,note,url
+2026-11-30T23:45:00Z,FRED,DEXINUS,200,2026-11-23,92.91,2964,initial load (via Claude),https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXINUS&cosd=1999-01-01
+2026-11-30T23:45:00Z,FRED,CPIAUCSL,200,2026-10,337.476,333,initial load (via Claude),https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=1999-01-01
+2026-11-30T23:45:00Z,FRED,INDIRLTLT01STM,200,2026-10,7.38,179,initial load (via Claude),https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDIRLTLT01STM&cosd=1999-01-01
+2026-11-30T23:45:00Z,FRED,GS10,200,2026-10,5.13,334,initial load (via Claude),https://fred.stlouisfed.org/graph/fredgraph.csv?id=GS10&cosd=1999-01-01
+2026-11-30T23:45:00Z,FRED,INDIR3TIB01STM,200,2026-10,5.61,180,initial load (via Claude),https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDIR3TIB01STM&cosd=1999-01-01
+2026-11-30T23:45:00Z,FRED,TB3MS,200,2026-10,4.05,334,initial load (via Claude),https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS&cosd=1999-01-01
+2026-11-30T23:45:00Z,FRED,TRESEGINM052N,200,2026-09,631720.0,333,initial load (via Claude),https://fred.stlouisfed.org/graph/fredgraph.csv?id=TRESEGINM052N&cosd=1999-01-01
+2026-11-30T23:45:00Z,BIS,WS_CBPOL/D.IN,200,2026-10-19,5.5,79,initial load (via Claude),https://stats.bis.org/api/v1/data/WS_CBPOL/D.IN?format=csv&startPeriod=1999-01-01
+2026-11-30T23:45:00Z,BIS,WS_CBPOL/D.US,200,2026-11-24,3.875,80,initial load (via Claude),https://stats.bis.org/api/v1/data/WS_CBPOL/D.US?format=csv&startPeriod=1999-01-01
+2026-11-30T23:45:00Z,BIS,WS_LONG_CPI/M.IN.771,200,2026-09,5.5427,321,initial load (via Claude),https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.IN.771?format=csv&startPeriod=1999-01
+2026-11-30T23:45:00Z,BIS,WS_LONG_CPI/M.IN.628,200,2026-09,237.0741,321,initial load (via Claude),https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.IN.628?format=csv&startPeriod=1999-01
