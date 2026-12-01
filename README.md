@@ -1,47 +1,85 @@
 # India Financial & Macro Dashboard
 
-Live site: https://5abarinath.github.io/india-fin-dashboard/
+**Live:** https://5abarinath.github.io/india-fin-dashboard/
 
-## Open it locally
-- **With refresh:** run `python server.py`. It starts a small local helper and opens the dashboard at http://localhost:8765. Stop it with Ctrl+C.
-- **View only:** open `index.html` directly. It shows the last saved data; Refresh and Check are disabled.
+A single-page dashboard that tracks India's monetary stance, inflation, competitiveness and sovereign risk against the United States, and turns those readings into a rules-based signal on whether now is a good time to buy or sell INR versus USD. All data comes from public FRED (St. Louis Fed) and BIS sources and is refreshed automatically by GitHub Actions.
 
-Requires Python 3.8+ for refresh (standard library only, nothing to install).
+## What's on the dashboard
 
-## Buttons
-- **Check for new data:** asks FRED and BIS for each series' latest observation and compares it with the saved data. Also runs automatically when the page opens and every 6 hours while it stays open. A banner lists any series with newer data.
-- **Refresh data:** downloads all 11 series in full, rebuilds `data/dashboard_data.js`, and appends one row per series to `data/refresh_log.csv`. If a source fails, that series keeps its previous data and the failure is logged.
+**Headline tiles:** INR/USD spot, the real exchange rate, the India − US policy rate gap, the 10-year bond spread, India CPI inflation, and FX reserves excluding gold.
 
-## Why a helper?
-FRED does not allow web pages to download its data directly (no CORS headers), so a plain HTML file cannot refresh itself. `server.py` makes the requests on the page's behalf.
+**Charts** (switch the window between 5Y, since 2019, since 2013 and since 2000):
 
-## Automatic refresh (optional)
-Windows Task Scheduler > Create Basic Task > Daily > Start a program:
-- Program: `py` (or `python`)
-- Arguments: `server.py --refresh`
-- Start in: this folder's path
+| Chart | What it shows |
+|---|---|
+| Nominal exchange rate | Daily INR per USD; up means a weaker rupee |
+| Real vs nominal exchange rate | Bilateral RER = spot × CPI(US) ÷ CPI(India), both rebased to 100 |
+| Policy rates | RBI repo vs Fed target midpoint, with the gap shaded |
+| 10-year yields | India G-Sec vs US Treasury, and the spread |
+| Short rates & yield curve | 3M rates and the 10Y − 3M slope for both countries |
+| CPI inflation | India vs US year-on-year, with the RBI 2–6% band and both targets |
+| FX reserves | India's reserves ex-gold in $B, with 12-month change |
 
-`python server.py --check` prints which series have new observations without changing anything.
+**Audit log:** every refresh records, for each series, the fetch time, HTTP status, latest observation and the exact source URL.
 
-## Files
-| File | What it is |
+## The INR buy/sell signal
+
+Five factors are each scored from −2 to +2 and weighted. A positive composite favours buying INR (selling USD); a negative one favours selling INR.
+
+| Factor | Weight | Reads positive for INR when… |
+|---|---|---|
+| Real valuation | 30% | The RER is above its 5-year average (INR cheap in real terms) |
+| Carry | 25% | The policy gap is wider than 150 bps and the 10Y spread is above its 5-year average |
+| Trend | 20% | Spot is below its 200-day average (each 1.5% = 1 point) |
+| Inflation gap | 15% | India − US CPI is below the ~2 pp long-run norm (each 1.5 pp = 1 point) |
+| Reserve buffer | 10% | Reserves have risen over 12 months (each $40B = 1 point) |
+
+Composite ≥ +0.5 reads **Lean BUY INR**, ≤ −0.5 reads **Lean SELL INR**, otherwise **Neutral**. The scoring lives in `build()` in `server.py`.
+
+> This is a heuristic built only from the data on the page, not a forecast and not financial advice. FX moves are also driven by flows, policy surprises and global risk appetite, which these indicators don't capture.
+
+## Data sources
+
+| Source | Series | Used for |
+|---|---|---|
+| FRED | `DEXINUS` | INR/USD spot (daily) |
+| FRED | `CPIAUCSL` | US CPI |
+| FRED | `INDIRLTLT01STM`, `GS10` | India and US 10-year yields |
+| FRED | `INDIR3TIB01STM`, `TB3MS` | India 3M interbank and US 3M T-bill |
+| FRED | `TRESEGINM052N` | India reserves ex-gold (IMF IFS) |
+| BIS | `WS_CBPOL` D.IN, D.US | RBI and Fed policy rates (daily) |
+| BIS | `WS_LONG_CPI` M.IN.771, M.IN.628 | India CPI (YoY and index) |
+
+Caveats: the India 10Y and 3M series are OECD data via FRED and start in late 2011; US CPI for October 2025 was not published (federal shutdown), so US YoY inflation for Oct 2025 and Oct 2026 is blank.
+
+## Refreshing the data
+
+**On GitHub (no setup needed):** the workflow `.github/workflows/refresh-and-deploy.yml` downloads all series, commits any new data in `data/`, and republishes the site.
+- **Anytime:** Actions → *Refresh data and deploy to Pages* → **Run workflow**. The "Refresh data (GitHub)" button on the live page opens this screen. The site updates in about 2 minutes.
+- **Automatically:** every day at 06:30 UTC.
+- A plain push republishes the site without re-downloading.
+
+If a source fails, that series keeps its previous data and the failure shows in the audit log.
+
+**Locally** (Python 3.8+, standard library only, nothing to install):
+
+```
+python server.py            # serve at http://localhost:8765 with working Check / Refresh buttons
+python server.py --refresh  # refresh once and exit
+python server.py --check    # list series with newer data, change nothing
+```
+
+Opening `index.html` directly shows the last saved data, with refresh disabled. A local helper is needed because FRED doesn't let web pages download its data directly (no CORS), so `server.py` fetches on the page's behalf.
+
+## Repository layout
+
+| Path | What it is |
 |---|---|
 | `index.html` | The dashboard (d3 embedded, works offline) |
-| `server.py` | Refresh helper: fetching, calculations, INR signal, audit log |
-| `data/dashboard_data.js` | Data the page reads (rebuilt on refresh) |
-| `data/raw_cache.json` | Raw downloaded series (fallback if a source fails) |
-| `data/refresh_log.csv` | Audit log: run_utc, source, series, HTTP status, latest observation date and value, URL |
+| `server.py` | Fetching, calculations, INR signal, audit log, local server |
+| `data/dashboard_data.js` | Processed data the page reads (rebuilt on refresh) |
+| `data/raw_cache.json` | Raw downloaded series, the fallback if a source fails (not published to the site) |
+| `data/refresh_log.csv` | Audit log, one row per series per fetch |
+| `.github/workflows/refresh-and-deploy.yml` | Scheduled / on-demand refresh and GitHub Pages deploy |
 
-## Series
-FRED (`fred.stlouisfed.org/graph/fredgraph.csv`): DEXINUS, CPIAUCSL, INDIRLTLT01STM, GS10, INDIR3TIB01STM, TB3MS, TRESEGINM052N.
-BIS (`stats.bis.org/api/v1/data`): WS_CBPOL D.IN and D.US, WS_LONG_CPI M.IN.771 and M.IN.628.
-
-The INR buy/sell signal is a rules-based heuristic, not financial advice.
-
-## GitHub Pages
-The workflow `.github/workflows/refresh-and-deploy.yml` runs `python server.py --refresh` on GitHub's servers, commits any new data in `data/`, and publishes `index.html` + `data/dashboard_data.js` to Pages.
-- **Refresh anytime:** repo > Actions > "Refresh data and deploy to Pages" > Run workflow (or click "Refresh data (GitHub)" on the live page, which opens that screen). The site updates about 2 minutes later.
-- **Automatic:** runs daily at 06:30 UTC.
-- **After a local refresh:** commit and push; a push republishes without re-fetching.
-
-Pages must be set to **Settings > Pages > Source: GitHub Actions**.
+GitHub Pages must be set to **Settings → Pages → Source: GitHub Actions**.
