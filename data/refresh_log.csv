@@ -109,3 +109,14 @@ run_utc,source,series,http_status,latest_observation_date,latest_value,rows,note
 2026-12-09T21:32:02Z,FRED,INDIR3TIB01STM,0,2026-10,5.61,0,FAILED (The read operation timed out); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDIR3TIB01STM&cosd=1999-01-01
 2026-12-09T21:32:02Z,FRED,TB3MS,0,2026-10,4.05,0,FAILED (The read operation timed out); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS&cosd=1999-01-01
 2026-12-09T21:32:02Z,FRED,TRESEGINM052N,0,2026-09,631720.0,0,FAILED (The read operation timed out); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=TRESEGINM052N&cosd=1999-01-01
+2026-12-10T23:20:33Z,BIS,WS_LONG_CPI/M.IN.771,200,2026-09,5.542703,333,no new observations,https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.IN.771?format=csv&startPeriod=1999-01
+2026-12-10T23:20:33Z,BIS,WS_LONG_CPI/M.IN.628,200,2026-09,237.074084,333,no new observations,https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.IN.628?format=csv&startPeriod=1999-01
+2026-12-10T23:20:33Z,BIS,WS_CBPOL/D.IN,200,2026-10-19,5.5,7691,no new observations,https://stats.bis.org/api/v1/data/WS_CBPOL/D.IN?format=csv&startPeriod=1999-01-01
+2026-12-10T23:20:33Z,BIS,WS_CBPOL/D.US,200,2026-12-08,3.875,10204,updated,https://stats.bis.org/api/v1/data/WS_CBPOL/D.US?format=csv&startPeriod=1999-01-01
+2026-12-10T23:20:33Z,FRED,DEXINUS,0,2026-11-23,92.91,0,FAILED (The read operation timed out); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXINUS&cosd=1999-01-01
+2026-12-10T23:20:33Z,FRED,CPIAUCSL,0,2026-10,337.476,0,FAILED (The read operation timed out); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=1999-01-01
+2026-12-10T23:20:33Z,FRED,INDIRLTLT01STM,0,2026-10,7.38,0,FAILED (The read operation timed out); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDIRLTLT01STM&cosd=1999-01-01
+2026-12-10T23:20:33Z,FRED,GS10,0,2026-10,5.13,0,FAILED (The read operation timed out); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=GS10&cosd=1999-01-01
+2026-12-10T23:20:33Z,FRED,INDIR3TIB01STM,0,2026-10,5.61,0,FAILED (The read operation timed out); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDIR3TIB01STM&cosd=1999-01-01
+2026-12-10T23:20:33Z,FRED,TB3MS,0,2026-10,4.05,0,FAILED (The read operation timed out); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS&cosd=1999-01-01
+2026-12-10T23:20:33Z,FRED,TRESEGINM052N,0,2026-09,631720.0,0,FAILED (The read operation timed out); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=TRESEGINM052N&cosd=1999-01-01
