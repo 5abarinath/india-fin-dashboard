@@ -230,3 +230,14 @@ run_utc,source,series,http_status,latest_observation_date,latest_value,rows,note
 2026-12-20T12:44:55Z,BIS,WS_LONG_CPI/M.IN.628,200,2026-09,237.074084,333,no new observations,https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.IN.628?format=csv&startPeriod=1999-01
 2026-12-20T12:44:55Z,BIS,WS_CBPOL/D.IN,200,2026-10-19,5.5,7691,no new observations,https://stats.bis.org/api/v1/data/WS_CBPOL/D.IN?format=csv&startPeriod=1999-01-01
 2026-12-20T12:44:55Z,BIS,WS_CBPOL/D.US,200,2026-12-15,4.125,10211,no new observations,https://stats.bis.org/api/v1/data/WS_CBPOL/D.US?format=csv&startPeriod=1999-01-01
+2026-12-21T15:57:30Z,FRED,DEXINUS,403,2026-12-11,92.33,0,FAILED (HTTP 403); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXINUS&cosd=1999-01-01
+2026-12-21T15:57:30Z,FRED,CPIAUCSL,403,2026-11,337.196,0,FAILED (HTTP 403); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=1999-01-01
+2026-12-21T15:57:30Z,FRED,INDIRLTLT01STM,403,2026-11,7.28,0,FAILED (HTTP 403); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDIRLTLT01STM&cosd=1999-01-01
+2026-12-21T15:57:30Z,FRED,GS10,403,2026-11,4.97,0,FAILED (HTTP 403); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=GS10&cosd=1999-01-01
+2026-12-21T15:57:30Z,FRED,INDIR3TIB01STM,403,2026-11,5.88,0,FAILED (HTTP 403); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDIR3TIB01STM&cosd=1999-01-01
+2026-12-21T15:57:30Z,FRED,TB3MS,403,2026-11,4.12,0,FAILED (HTTP 403); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS&cosd=1999-01-01
+2026-12-21T15:57:30Z,FRED,TRESEGINM052N,403,2026-10,614254.538923561,0,FAILED (HTTP 403); kept cached data,https://fred.stlouisfed.org/graph/fredgraph.csv?id=TRESEGINM052N&cosd=1999-01-01
+2026-12-21T15:57:30Z,BIS,WS_LONG_CPI/M.IN.771,200,2026-09,5.542703,333,no new observations,https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.IN.771?format=csv&startPeriod=1999-01
+2026-12-21T15:57:30Z,BIS,WS_LONG_CPI/M.IN.628,200,2026-09,237.074084,333,no new observations,https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.IN.628?format=csv&startPeriod=1999-01
+2026-12-21T15:57:30Z,BIS,WS_CBPOL/D.US,200,2026-12-15,4.125,10211,no new observations,https://stats.bis.org/api/v1/data/WS_CBPOL/D.US?format=csv&startPeriod=1999-01-01
+2026-12-21T15:57:30Z,BIS,WS_CBPOL/D.IN,200,2026-10-19,5.5,7691,no new observations,https://stats.bis.org/api/v1/data/WS_CBPOL/D.IN?format=csv&startPeriod=1999-01-01
