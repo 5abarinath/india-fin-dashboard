@@ -252,3 +252,14 @@ run_utc,source,series,http_status,latest_observation_date,latest_value,rows,note
 2026-12-22T14:28:27Z,BIS,WS_CBPOL/D.IN,200,2026-10-19,5.5,7691,no new observations,https://stats.bis.org/api/v1/data/WS_CBPOL/D.IN?format=csv&startPeriod=1999-01-01
 2026-12-22T14:28:27Z,BIS,WS_CBPOL/D.US,200,2026-12-15,4.125,10211,no new observations,https://stats.bis.org/api/v1/data/WS_CBPOL/D.US?format=csv&startPeriod=1999-01-01
 2026-12-22T14:28:27Z,BIS,WS_LONG_CPI/M.IN.771,200,2026-09,5.542703,333,no new observations,https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.IN.771?format=csv&startPeriod=1999-01
+2026-12-23T14:12:11Z,FRED,CPIAUCSL,200,2026-11,337.196,334,no new observations,https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=1999-01-01
+2026-12-23T14:12:11Z,FRED,DEXINUS,200,2026-12-18,92.31,7011,no new observations,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXINUS&cosd=1999-01-01
+2026-12-23T14:12:11Z,FRED,INDIRLTLT01STM,200,2026-11,7.28,180,no new observations,https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDIRLTLT01STM&cosd=1999-01-01
+2026-12-23T14:12:11Z,FRED,GS10,200,2026-11,4.97,335,no new observations,https://fred.stlouisfed.org/graph/fredgraph.csv?id=GS10&cosd=1999-01-01
+2026-12-23T14:12:11Z,FRED,INDIR3TIB01STM,200,2026-11,5.88,181,no new observations,https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDIR3TIB01STM&cosd=1999-01-01
+2026-12-23T14:12:11Z,FRED,TB3MS,200,2026-11,4.12,335,no new observations,https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS&cosd=1999-01-01
+2026-12-23T14:12:11Z,FRED,TRESEGINM052N,200,2026-10,614254.538923561,334,no new observations,https://fred.stlouisfed.org/graph/fredgraph.csv?id=TRESEGINM052N&cosd=1999-01-01
+2026-12-23T14:12:11Z,BIS,WS_CBPOL/D.IN,503,2026-10-19,5.5,0,FAILED (HTTP 503); kept cached data,https://stats.bis.org/api/v1/data/WS_CBPOL/D.IN?format=csv&startPeriod=1999-01-01
+2026-12-23T14:12:11Z,BIS,WS_CBPOL/D.US,503,2026-12-15,4.125,0,FAILED (HTTP 503); kept cached data,https://stats.bis.org/api/v1/data/WS_CBPOL/D.US?format=csv&startPeriod=1999-01-01
+2026-12-23T14:12:11Z,BIS,WS_LONG_CPI/M.IN.771,503,2026-09,5.542703,0,FAILED (HTTP 503); kept cached data,https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.IN.771?format=csv&startPeriod=1999-01
+2026-12-23T14:12:11Z,BIS,WS_LONG_CPI/M.IN.628,503,2026-09,237.074084,0,FAILED (HTTP 503); kept cached data,https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.IN.628?format=csv&startPeriod=1999-01
